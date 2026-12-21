@@ -137,3 +137,23 @@ export function ditheredSky(fb, y0, y1, colors) {
     }
   }
 }
+
+// A smooth line. Instead of picking one square per step, share the colour
+// between the two squares the true line passes between. `plot` receives each
+// square and how much of the colour it should get, from 0 to 1.
+export function smoothLine(plot, x0, y0, x1, y1) {
+  const steep = Math.abs(y1 - y0) > Math.abs(x1 - x0);
+  if (steep) [x0, y0, x1, y1] = [y0, x0, y1, x1];
+  if (x0 > x1) [x0, y0, x1, y1] = [x1, y1, x0, y0];
+  const slope = x1 === x0 ? 0 : (y1 - y0) / (x1 - x0);
+  for (let x = Math.ceil(x0); x <= x1; x++) {
+    const y = y0 + slope * (x - x0), below = Math.floor(y), share = y - below;
+    if (steep) {
+      plot(below, x, 1 - share);
+      plot(below + 1, x, share);
+    } else {
+      plot(x, below, 1 - share);
+      plot(x, below + 1, share);
+    }
+  }
+}

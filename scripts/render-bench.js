@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import { Player, positionAt, record } from '../src/recorder.js';
 import { HEIGHT, STEPS, WIDTH } from '../src/scene.js';
 
-const out = process.argv[2] ?? 'docs/reel.mp4';
+const out = process.argv[2] ?? 'docs/bench.mp4';
 const W = 1080, H = 1920, FPS = 30, INTRO = 1.3, OUTRO = 3;
 const BACKGROUND = [18, 17, 52];
 

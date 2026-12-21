@@ -2,6 +2,8 @@
 
 I wanted to understand how computers draw, so I built a tiny graphics engine that works out every pixel itself. No graphics library.
 
+**[Try the live demo](https://safasalam.github.io/tiny-graphics-engine/)**
+
 ![A science bench under a night sky, drawn pixel by pixel](docs/demo.gif)
 
 This is project 1 of a series by philsafa: learning computer graphics from the ground up, working towards a free virtual science lab for schools that don't have one.

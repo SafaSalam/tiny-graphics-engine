@@ -1,0 +1,40 @@
+:root { --red: #ff5a52; --green: #4be37a; --blue: #6f9bff; --line: #5b5b66; --soft: #c4c4cf; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #000; color: #fff; font: 1.0625rem/1.5 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", sans-serif; }
+main { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 4vw, 4rem); min-height: 100svh; padding: 1.5rem; }
+.board { position: relative; flex: none; width: min(calc(100svh - 3rem), 58vw); aspect-ratio: 1; }
+canvas, video { display: block; width: 100%; height: 100%; }
+canvas.framing { cursor: grab; touch-action: none; }
+video { position: absolute; inset: 0; object-fit: cover; border-radius: 50%; transform: scaleX(-1); }
+.panel { width: min(25rem, 100%); }
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 0 0 1.25rem; color: var(--soft); }
+a { color: #fff; }
+label { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 2rem; margin: 0 0 0.75rem; accent-color: #fff; }
+.row { display: flex; gap: 0.6rem; margin-bottom: 0.75rem; }
+button, .button {
+  position: relative; flex: 1; min-height: 2.9rem; padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--line); border-radius: 999px; background: #000; color: #fff;
+  font: inherit; font-weight: 600; line-height: 1.4; text-align: center; white-space: nowrap; cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+.main { border-color: #fff; background: #fff; color: #000; }
+.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 0.25em; }
+.button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.threads { display: flex; flex: 2.4; gap: 0.35rem; }
+.threads button { min-width: 0; padding-inline: 0.4rem; color: var(--thread); }
+.threads button[aria-pressed="true"] { background: var(--thread); border-color: var(--thread); color: #000; }
+[data-thread="0"] { --thread: var(--red); }
+[data-thread="1"] { --thread: var(--green); }
+[data-thread="2"] { --thread: var(--blue); }
+:is(button, a, input[type="range"]):focus-visible, .button:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+#message:empty { display: none; }
+#message { color: #fff; }
+.small { margin: 0.5rem 0 0; font-size: 0.95rem; }
+@media (max-width: 50rem) {
+  main { flex-direction: column; justify-content: flex-start; gap: 1rem; padding: 0.75rem 1.25rem 2rem; }
+  .board { width: min(100%, 58svh); }
+  h1 { margin-bottom: 0.6rem; }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny graphics engine</title>
+  <meta name="description" content="Watch a computer draw a picture one pixel at a time, then drag shapes to see which pixels it picks.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%231b1a4a' d='M0 0h4v4H0z'/><path fill='%23ffd447' d='M0 3h1V2h1V1h1V0h1v1H3v1H2v1H1v1H0z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="stage">
+      <canvas id="screen" role="img" aria-label="A science bench under a night sky, drawn pixel by pixel"></canvas>
+      <svg id="overlay" viewBox="0 0 90 160" hidden></svg>
+    </div>
+
+    <div class="panel">
+      <h1>How a computer draws</h1>
+      <p class="intro">A screen can't draw a line or a circle. It can only colour in squares. This engine decides which squares, with no graphics library.</p>
+
+      <div class="modes" role="group" aria-label="Mode">
+        <button type="button" data-mode="watch" aria-pressed="true">Watch it draw</button>
+        <button type="button" data-mode="draw" aria-pressed="false">Draw your own</button>
+      </div>
+
+      <section id="watch" aria-label="Watch it draw">
+        <div class="explain">
+          <h2 id="step-name"></h2>
+          <p id="step-idea"></p>
+          <p class="technique">Technique: <span id="step-technique"></span></p>
+        </div>
+        <label for="progress"><span id="count"></span></label>
+        <input id="progress" type="range" min="0" step="1">
+        <div class="row">
+          <button type="button" id="play" class="primary">Play</button>
+          <label class="inline">Speed
+            <select id="speed">
+              <option value="0.02">Very slow</option>
+              <option value="0.25">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="3">Fast</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section id="draw" aria-label="Draw your own" hidden>
+        <div class="modes shapes" role="group" aria-label="Shape">
+          <button type="button" data-shape="line" aria-pressed="true">Line</button>
+          <button type="button" data-shape="circle" aria-pressed="false">Circle</button>
+          <button type="button" data-shape="triangle" aria-pressed="false">Triangle</button>
+        </div>
+        <p id="shape-idea"></p>
+        <p>Drag the yellow dots. The thin line is the perfect shape, and the squares are the engine's best answer.</p>
+        <label for="resolution"><span id="resolution-label"></span></label>
+        <input id="resolution" type="range" min="9" max="108" step="9" value="18">
+        <label for="walk"><span id="walk-label"></span></label>
+        <input id="walk" type="range" min="1" step="1">
+        <p id="reason" class="reason"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

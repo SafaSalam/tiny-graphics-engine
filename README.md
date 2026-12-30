@@ -1,5 +1,8 @@
 # Tiny graphics engine
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-2EA44F)](https://safasalam.github.io/tiny-graphics-engine/)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
 **There is no picture here, only straight lines.** Give it a photo and the engine rebuilds it from three threads, one red, one green and one blue, pulled between 300 nails.
 
 **[Weave your own photo](https://safasalam.github.io/tiny-graphics-engine/)**

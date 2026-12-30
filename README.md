@@ -1,5 +1,8 @@
 # Tiny graphics engine
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-2EA44F)](https://safasalam.github.io/tiny-graphics-engine/)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
 **There is no picture here, only straight lines.** Give it a photo and the engine rebuilds it from three threads, one red, one green and one blue, pulled between 300 nails.
 
 **[Weave your own photo](https://safasalam.github.io/tiny-graphics-engine/)**
@@ -68,3 +71,15 @@ npm run reel -- photo.jpg portrait.mp4
 ```
 
 The cat is Chelsea, photographed by Stefan van der Walt and released under CC0. The photo comes from [scikit-image](https://scikit-image.org).
+
+## The series
+
+Learning computer graphics from scratch, by philsafa.
+
+| Day | Project |
+| --- | --- |
+| 1 | [Tiny graphics engine](https://github.com/SafaSalam/tiny-graphics-engine): a photo rebuilt from straight lines |
+| 2 | [A cat behind a black hole](https://github.com/SafaSalam/black-hole): light bent live in the browser |
+| 3 | [This cat is one flat photo](https://github.com/SafaSalam/cat-3d): a 3D engine in plain JavaScript |
+| 3 | [Eau de chat](https://github.com/SafaSalam/eau-de-chat): why glass looks like glass |
+| 4 | [Tree from code](https://github.com/SafaSalam/tree-from-code): a tree grown to match a photo |
